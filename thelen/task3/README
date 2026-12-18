@@ -1,0 +1,16 @@
+How to run the app
+==================
+
+Variant 1: Directly from file system
+
+Open the index.html file with your favorite browser.
+
+
+
+Variant 2: Dev server
+
+Python's standard library includes a server for static files, so there's nothing to install. In the folder you want to serve, run:
+
+> python -m http.server
+
+Then open http://localhost:8000. On some systems (macOS, many Linux distributions) the command is python3.

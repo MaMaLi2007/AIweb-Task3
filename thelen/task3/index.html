@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text classifier · transformers.js</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Text classifier</h1>
+    <p class="hint">Runs entirely in your browser with transformers.js.</p>
+
+    <form id="form">
+      <div class="row">
+        <select id="task">
+          <option value="sentiment-analysis">Sentiment analysis</option>
+          <option value="zero-shot-classification">Zero-shot classification</option>
+        </select>
+        <button type="button" id="load">Load model</button>
+      </div>
+
+      <textarea id="text" rows="3">The live demo actually worked on the first try, I am impressed.</textarea>
+      <input id="labels" value="course feedback, technical problem, question about grading, praise" hidden>
+
+      <button type="submit" id="run" disabled>Analyze</button>
+    </form>
+
+    <div class="bar"><div id="progress"></div></div>
+    <p id="status">Press “Load model”.</p>
+    <ul id="results"></ul>
+  </main>
+</body>
+</html>
