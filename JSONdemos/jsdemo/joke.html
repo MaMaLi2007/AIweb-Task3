@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fetch API demo</title>
+</head>
+<body>
+   <div>
+      <div class="demo" style="padding:18px;gap:12px">
+        <div class="row">
+          <button id="joke-run">Get joke</button>
+          <button id="joke-bad">Try a broken URL</button>
+        </div>
+        <div id="joke-out" class="joke-out" style="margin-top: 1em;">Click “Get joke”.</div>
+      </div>
+    </div>
+
+<script>
+const API = "https://v2.jokeapi.dev/joke/Programming?type=twopart&amp;safe-mode";
+
+async function getJoke(url = API) {
+  output.textContent = "Loading…";
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { setup, delivery } = await res.json();
+    output.textContent = `${setup} … ${delivery}`;
+  } catch (err) {
+    output.textContent = `Error: ${err.message}`;
+  }
+}
+
+const button = document.getElementById("joke-run");
+const output = document.getElementById("joke-out");
+
+button.addEventListener("click", () => getJoke());
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random Background Color</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.5s;
+  }
+  button { font-size: 1.2rem; padding: 0.6em 1.2em; cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="btn">Change color</button>
+
+<script>
+  const INTERVAL_MS = 10000;
+  let timer;
+
+  function randomColor() {
+    return '#' + Math.floor(Math.random() * 0x1000000)
+      .toString(16).padStart(6, '0');
+  }
+
+  function changeColor() {
+    document.body.style.backgroundColor = randomColor();
+  }
+
+  function startTimer() {
+    clearInterval(timer);
+    timer = setInterval(changeColor, INTERVAL_MS);
+  }
+
+  document.getElementById('btn').addEventListener('click', () => {
+    changeColor();
+    startTimer(); // restart the 10 s countdown after a manual change
+  });
+
+  changeColor();
+  startTimer();
+</script>
+</body>
+</html>

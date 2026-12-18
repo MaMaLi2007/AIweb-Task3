@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State + render demo (callbacks)</title>
+<style>
+  body { font: 16px system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; }
+  #status { font-weight: bold; }
+  #status[data-s="loading"] { color: #b58900; }
+  #status[data-s="ready"]   { color: #2a7f3e; }
+  #status[data-s="error"]   { color: #c0392b; }
+  button { font-size: 1rem; padding: 0.4em 1em; }
+  li { margin: 0.2em 0; }
+</style>
+</head>
+<body>
+<h1>Classifier demo</h1>
+<p>Status: <span id="status"></span></p>
+<button id="button">Classify again</button>
+<ul id="list"></ul>
+
+<script>
+  const statusEl = document.getElementById("status");
+  const button = document.getElementById("button");
+  const list = document.getElementById("list");
+
+  // 1. one place for the app's data
+  const state = {
+    status: "idle", // idle | loading | ready | error
+    results: [],
+  };
+
+  // 2. one function that draws the UI from it
+  function render() {
+    statusEl.textContent = state.status;
+    statusEl.dataset.s = state.status;
+    button.disabled = state.status === "loading";
+    list.replaceChildren(
+      ...state.results.map(({ label, score }) => {
+        const li = document.createElement("li");
+        li.textContent = `${label}: ${score.toFixed(2)}`;
+        return li;
+      })
+    );
+  }
+
+  // Fake backend with a callback: callback(error, results)
+  function fakeClassify(callback) {
+    setTimeout(function () {
+      if (Math.random() < 0.2) {
+        callback(new Error("Network error"), null);
+        return;
+      }
+      const labels = ["cat", "dog", "bird", "fish"];
+      const raw = labels.map(() => Math.random());
+      const sum = raw.reduce((a, b) => a + b, 0);
+      const results = labels
+        .map((label, i) => ({ label, score: raw[i] / sum }))
+        .sort((a, b) => b.score - a.score);
+      callback(null, results);
+    }, 1000);
+  }
+
+  // 3. events change state, then call render()
+  function load() {
+    state.status = "loading";
+    render();
+
+    fakeClassify(function (error, results) {
+      if (error) {
+        state.results = [];
+        state.status = "error";
+      } else {
+        state.results = results;
+        state.status = "ready";
+      }
+      render();
+    });
+  }
+
+  button.addEventListener("click", load);
+
+  render(); // initial draw (idle)
+  load();   // first load
+</script>
+</body>
+</html>

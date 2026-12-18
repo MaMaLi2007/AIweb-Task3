@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form demo</title>
+<style>
+  body { font: 16px system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; }
+  input, button { font-size: 1rem; padding: 0.4em 0.6em; }
+</style>
+</head>
+<body>
+<form id="form">
+  <input id="text" type="text" placeholder="Type something" autocomplete="off">
+  <button type="submit">Submit</button>
+</form>
+<p id="output"></p>
+
+<script>
+  const form   = document.querySelector("#form");
+  const input  = document.querySelector("#text");
+  const output = document.querySelector("#output");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();   // no page reload!
+    const text = input.value.trim();
+    if (!text) return;
+    output.textContent = `You typed: ${text}`;
+  });
+
+  input.addEventListener("input", () => {
+    output.textContent = `${input.value.length} chars`;
+  });
+</script>
+</body>
+</html>
